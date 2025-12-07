@@ -1,14 +1,27 @@
-import { createClient } from '@supabase/supabase-js';
-import type { Database } from './types';
+import { createClient } from "@supabase/supabase-js";
 
-// Uses official standard naming
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+// Use YOUR custom env variable names
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const supabaseProjectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
+// Validate required variables
+if (!supabaseUrl || !supabaseAnonKey || !supabaseProjectId) {
+  console.error("Supabase ENV values:", {
+    supabaseUrl,
+    supabaseAnonKey: !!supabaseAnonKey,
+    supabaseProjectId,
+  });
+
+  throw new Error(
+    "Missing required Supabase environment variables. Check your .env file."
+  );
+}
+
+// Create the Supabase client
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: localStorage,
     persistSession: true,
     autoRefreshToken: true,
-  }
+  },
 });

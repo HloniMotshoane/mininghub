@@ -85,11 +85,12 @@ const PageLoader = () => (
 
 // --- App Component ---
 const App = () => {
+  console.log("APP RENDERED");
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <Suspense fallback={<PageLoader />}>
+         <Suspense fallback={<h1 style={{ color: "red" }}>LOADING…</h1>}>
             <Routes>
               {/* Public */}
               <Route path="/" element={<Index />} />
